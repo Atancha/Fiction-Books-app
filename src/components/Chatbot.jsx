@@ -8,13 +8,12 @@ const styles = `
     box-sizing: border-box;
   }
 
-  /* Floating bubble button */
   .chatbot-bubble {
     position: fixed;
     bottom: 28px;
     right: 28px;
-    width: 56px;
-    height: 56px;
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
     background: linear-gradient(135deg, #7c4dff, #e91e8c);
     border: none;
@@ -22,7 +21,7 @@ const styles = `
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.4rem;
+    font-size: 1.5rem;
     box-shadow: 0 4px 20px rgba(124, 77, 255, 0.45);
     z-index: 9999;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -33,12 +32,12 @@ const styles = `
     box-shadow: 0 6px 28px rgba(124, 77, 255, 0.55);
   }
 
-  .chatbot-bubble .notif-dot {
+  .notif-dot {
     position: absolute;
     top: 4px;
     right: 4px;
-    width: 10px;
-    height: 10px;
+    width: 11px;
+    height: 11px;
     background: #ff5252;
     border-radius: 50%;
     border: 2px solid #fff;
@@ -47,13 +46,13 @@ const styles = `
   /* Chat window */
   .chatbot-window {
     position: fixed;
-    bottom: 96px;
+    bottom: 100px;
     right: 28px;
-    width: 340px;
-    max-height: 500px;
+    width: 400px;
+    height: 580px;
     background: #ffffff;
-    border-radius: 18px;
-    box-shadow: 0 12px 48px rgba(0,0,0,0.15);
+    border-radius: 20px;
+    box-shadow: 0 16px 56px rgba(0,0,0,0.18);
     z-index: 9998;
     display: flex;
     flex-direction: column;
@@ -62,64 +61,69 @@ const styles = `
   }
 
   @keyframes slideUp {
-    from { opacity: 0; transform: translateY(16px); }
+    from { opacity: 0; transform: translateY(20px); }
     to   { opacity: 1; transform: translateY(0); }
   }
 
-  /* Header */
   .chatbot-header {
     background: linear-gradient(135deg, #7c4dff, #e91e8c);
-    padding: 16px 18px;
+    padding: 18px 20px;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 13px;
+    flex-shrink: 0;
   }
 
   .chatbot-avatar {
-    width: 36px;
-    height: 36px;
+    width: 42px;
+    height: 42px;
     background: rgba(255,255,255,0.2);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.1rem;
+    font-size: 1.3rem;
   }
 
   .chatbot-header-info h4 {
     margin: 0;
     color: #fff;
-    font-size: 0.95rem;
+    font-size: 1rem;
     font-weight: 700;
   }
 
   .chatbot-header-info span {
-    font-size: 0.72rem;
+    font-size: 0.74rem;
     color: rgba(255,255,255,0.75);
   }
 
   .chatbot-close {
     margin-left: auto;
-    background: none;
+    background: rgba(255,255,255,0.15);
     border: none;
-    color: rgba(255,255,255,0.8);
-    font-size: 1.2rem;
+    color: #fff;
+    font-size: 1rem;
     cursor: pointer;
-    line-height: 1;
-    padding: 0;
-    transition: color 0.2s;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    flex-shrink: 0;
   }
 
-  .chatbot-close:hover { color: #fff; }
+  .chatbot-close:hover { background: rgba(255,255,255,0.28); }
 
-  /* Messages */
+  /* Messages area */
   .chatbot-messages {
     flex: 1;
     overflow-y: auto;
-    padding: 16px;
+    padding: 18px 16px 12px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
     background: #f8f6ff;
   }
 
@@ -127,11 +131,11 @@ const styles = `
   .chatbot-messages::-webkit-scrollbar-thumb { background: #ddd; border-radius: 4px; }
 
   .msg {
-    max-width: 82%;
-    padding: 10px 14px;
-    border-radius: 14px;
-    font-size: 0.85rem;
-    line-height: 1.55;
+    max-width: 80%;
+    padding: 11px 15px;
+    border-radius: 16px;
+    font-size: 0.875rem;
+    line-height: 1.6;
   }
 
   .msg.bot {
@@ -139,7 +143,7 @@ const styles = `
     color: #333;
     border-bottom-left-radius: 4px;
     align-self: flex-start;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    box-shadow: 0 1px 5px rgba(0,0,0,0.08);
   }
 
   .msg.user {
@@ -149,89 +153,117 @@ const styles = `
     align-self: flex-end;
   }
 
-  /* Quick questions */
-  .chatbot-suggestions {
-    padding: 10px 16px 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    background: #f8f6ff;
+  /* FAQ accordion section */
+  .chatbot-faq {
+    flex-shrink: 0;
+    background: #fff;
     border-top: 1px solid #ede9ff;
   }
 
-  .chatbot-suggestions p {
-    font-size: 0.7rem;
-    color: #999;
-    margin: 0 0 2px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-  }
-
-  .suggestion-btn {
-    background: #fff;
-    border: 1px solid #e0d9ff;
-    border-radius: 20px;
-    padding: 7px 14px;
-    font-size: 0.78rem;
-    color: #7c4dff;
+  .faq-toggle {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 13px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     cursor: pointer;
-    text-align: left;
-    transition: all 0.18s ease;
     font-family: 'Nunito', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #7c4dff;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    transition: background 0.15s;
+  }
+
+  .faq-toggle:hover { background: #f8f6ff; }
+
+  .faq-toggle .faq-toggle-icon {
+    font-size: 1.1rem;
+    transition: transform 0.22s ease;
+    line-height: 1;
+  }
+
+  .faq-toggle .faq-toggle-icon.open {
+    transform: rotate(180deg);
+  }
+
+  .faq-list {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  .faq-list.open {
+    max-height: 280px;
+    overflow-y: auto;
+  }
+
+  .faq-list::-webkit-scrollbar { width: 4px; }
+  .faq-list::-webkit-scrollbar-thumb { background: #e0d9ff; border-radius: 4px; }
+
+  .faq-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    border-top: 1px solid #f0ecff;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .faq-item:hover { background: #f8f6ff; }
+
+  .faq-item-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #ede9ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  .faq-item-text {
+    font-size: 0.82rem;
+    color: #444;
     font-weight: 600;
+    line-height: 1.3;
   }
 
-  .suggestion-btn:hover {
-    background: #7c4dff;
-    color: #fff;
-    border-color: #7c4dff;
+  .faq-item-arrow {
+    margin-left: auto;
+    color: #bbb;
+    font-size: 0.9rem;
+    flex-shrink: 0;
   }
 
-  @media (max-width: 400px) {
-    .chatbot-window { width: calc(100vw - 32px); right: 16px; }
+  @media (max-width: 440px) {
+    .chatbot-window { width: calc(100vw - 24px); right: 12px; height: 520px; }
     .chatbot-bubble { right: 16px; bottom: 16px; }
   }
 `;
 
 const QA = [
-  {
-    question: "How do I create an account?",
-    answer: "Click the Sign Up button in the top navbar. Fill in your details and you're good to go! 🎉"
-  },
-  {
-    question: "How do I sign in?",
-    answer: "Click Sign In in the navbar, enter your credentials and you'll be logged in right away."
-  },
-  {
-    question: "How do I browse books?",
-    answer: "Click Browse in the navbar or go to the homepage. All available books are listed there for you to explore!"
-  },
-  {
-    question: "How do I add a book to cart?",
-    answer: "On the Browse page, find a book you like and click the Add to Cart button. You'll see your cart count update in the navbar. 🛒"
-  },
-  {
-    question: "How do I checkout?",
-    answer: "Go to your Cart via the navbar, review your items, then click Proceed to Checkout to complete your payment."
-  },
-  {
-    question: "How do I add a new book?",
-    answer: "Click Add Book in the navbar. Fill in the book details and submit — it will appear in the browse list!"
-  },
-  {
-    question: "How do I remove a book from my cart?",
-    answer: "Open your Cart, and click the Remove button next to any book you want to take out."
-  },
-  {
-    question: "How do I log out?",
-    answer: "When you're signed in, you'll see a Logout button in the navbar. Click it and you'll be signed out safely."
-  },
+  { icon: "👤", question: "How do I create an account?", answer: "Click the Sign Up button in the top navbar. Fill in your details and you're good to go! 🎉" },
+  { icon: "🔑", question: "How do I sign in?", answer: "Click Sign In in the navbar, enter your credentials and you'll be logged in right away." },
+  { icon: "📖", question: "How do I browse books?", answer: "Click Browse in the navbar or go to the homepage. All available books are listed there for you to explore!" },
+  { icon: "🛒", question: "How do I add a book to cart?", answer: "On the Browse page, find a book you like and click the Add to Cart button. You'll see your cart count update in the navbar." },
+  { icon: "💳", question: "How do I checkout?", answer: "Go to your Cart via the navbar, review your items, then click Proceed to Checkout to complete your payment." },
+  { icon: "➕", question: "How do I add a new book?", answer: "Click Add Book in the navbar. Fill in the book details and submit — it will appear in the browse list!" },
+  { icon: "🗑️", question: "How do I remove a book from my cart?", answer: "Open your Cart, and click the Remove button next to any book you want to take out." },
+  { icon: "🚪", question: "How do I log out?", answer: "When signed in, you'll see a Logout button in the navbar. Click it and you'll be signed out safely." },
 ];
 
-const GREETING = "Hey there! 👋 I'm the FictionBooks assistant. Ask me anything about the site, or pick a question below!";
+const GREETING = "Hey there! 👋 I'm the FictionBooks assistant. Ask me anything about the site, or browse the quick questions below!";
 
 export default function Chatbot() {
   const [open, setOpen] = useState(false);
+  const [faqOpen, setFaqOpen] = useState(false);
   const [messages, setMessages] = useState([{ from: 'bot', text: GREETING }]);
   const [showDot, setShowDot] = useState(true);
   const bottomRef = useRef(null);
@@ -242,6 +274,7 @@ export default function Chatbot() {
 
   const handleQuestion = (qa) => {
     setShowDot(false);
+    setFaqOpen(false);
     setMessages(prev => [
       ...prev,
       { from: 'user', text: qa.question },
@@ -258,16 +291,17 @@ export default function Chatbot() {
     <div className="chatbot-wrapper">
       <style>{styles}</style>
 
-      {/* Floating bubble */}
-      <button className="chatbot-bubble" onClick={() => open ? setOpen(false) : handleOpen()} aria-label="Open chat">
+      <button
+        className="chatbot-bubble"
+        onClick={() => open ? setOpen(false) : handleOpen()}
+        aria-label="Open chat"
+      >
         {open ? '✕' : '💬'}
         {showDot && !open && <span className="notif-dot" />}
       </button>
 
-      {/* Chat window */}
       {open && (
         <div className="chatbot-window">
-          {/* Header */}
           <div className="chatbot-header">
             <div className="chatbot-avatar">📚</div>
             <div className="chatbot-header-info">
@@ -277,7 +311,6 @@ export default function Chatbot() {
             <button className="chatbot-close" onClick={() => setOpen(false)}>✕</button>
           </div>
 
-          {/* Messages */}
           <div className="chatbot-messages">
             {messages.map((msg, i) => (
               <div key={i} className={`msg ${msg.from}`}>{msg.text}</div>
@@ -285,14 +318,32 @@ export default function Chatbot() {
             <div ref={bottomRef} />
           </div>
 
-          {/* Suggestions */}
-          <div className="chatbot-suggestions">
-            <p>Quick questions</p>
-            {QA.map((qa, i) => (
-              <button key={i} className="suggestion-btn" onClick={() => handleQuestion(qa)}>
-                {qa.question}
-              </button>
-            ))}
+          <div className="chatbot-faq">
+            <button
+              className="faq-toggle"
+              onClick={() => setFaqOpen(prev => !prev)}
+              aria-expanded={faqOpen}
+            >
+              <span>Quick questions</span>
+              <span className={`faq-toggle-icon${faqOpen ? ' open' : ''}`}>⌃</span>
+            </button>
+
+            <div className={`faq-list${faqOpen ? ' open' : ''}`}>
+              {QA.map((qa, i) => (
+                <div
+                  key={i}
+                  className="faq-item"
+                  onClick={() => handleQuestion(qa)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={e => e.key === 'Enter' && handleQuestion(qa)}
+                >
+                  <div className="faq-item-icon">{qa.icon}</div>
+                  <span className="faq-item-text">{qa.question}</span>
+                  <span className="faq-item-arrow">›</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       )}
